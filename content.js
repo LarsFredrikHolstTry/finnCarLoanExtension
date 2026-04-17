@@ -7,7 +7,7 @@
 
   const ATTR = 'data-billan-injected';
 
-  let settings = { rente: 0, egenkapital: 0, mnd: 84 };
+  let settings = { interest: 0, egenkapital: 0, mnd: 84 };
 
   function monthlyPayment(principal, annualRatePct, months) {
     if (principal <= 0) {
@@ -30,8 +30,8 @@
   }
 
   function injectPrices() {
-    const { rente, egenkapital, mnd } = settings;
-    if (!rente || rente <= 0) {
+    const { interest, egenkapital, mnd } = settings;
+    if (!interest || interest <= 0) {
       return;
     }
 
@@ -65,10 +65,53 @@
       label.style.cssText =
         'font-size:0.85em;color:#444;margin-left:6px;white-space:nowrap;';
       label.textContent =
-        '(' + formatNOK(monthlyPayment(principal, rente, mnd)) + ')';
+        '(' + formatNOK(monthlyPayment(principal, interest, mnd)) + ')';
 
       (krSpan || span).insertAdjacentElement('afterend', label);
       parentWrap.setAttribute(ATTR, 'true');
+    });
+
+    document.querySelectorAll('p.s-text-subtle').forEach((label) => {
+      if (label.textContent.trim().toLowerCase() !== 'totalpris') {
+        return;
+      }
+
+      const wrapper = label.closest('div');
+      if (!wrapper || wrapper.getAttribute(ATTR) === 'true') {
+        return;
+      }
+
+      const totalPriceSpan = wrapper.querySelector('h2 span.t2');
+      if (!totalPriceSpan) {
+        return;
+      }
+
+      if (totalPriceSpan.textContent.includes('/')) {
+        wrapper.setAttribute(ATTR, 'true');
+        return;
+      }
+
+      const carPrice = parseFloat(
+        totalPriceSpan.textContent.replace(/[^0-9]/g, ''),
+      );
+      if (isNaN(carPrice) || carPrice <= 0) {
+        return;
+      }
+
+      const principal = carPrice - egenkapital;
+      if (principal <= 0) {
+        return;
+      }
+
+      const labelEl = document.createElement('span');
+      labelEl.setAttribute('data-billan', 'true');
+      labelEl.style.cssText =
+        'font-size:0.7em;color:#444;margin-left:8px;white-space:nowrap;font-weight:400;';
+      labelEl.textContent =
+        '(' + formatNOK(monthlyPayment(principal, interest, mnd)) + ')';
+
+      totalPriceSpan.insertAdjacentElement('afterend', labelEl);
+      wrapper.setAttribute(ATTR, 'true');
     });
   }
 
@@ -120,8 +163,8 @@
 
   chrome.storage.onChanged.addListener((changes) => {
     let changed = false;
-    if (changes.rente) {
-      settings.rente = parseFloat(changes.rente.newValue) || 0;
+    if (changes.interest) {
+      settings.interest = parseFloat(changes.interest.newValue) || 0;
       changed = true;
     }
     if (changes.egenkapital) {
@@ -137,8 +180,8 @@
     }
   });
 
-  chrome.storage.sync.get(['rente', 'egenkapital', 'mnd'], (data) => {
-    settings.rente = parseFloat(data.rente) || 0;
+  chrome.storage.sync.get(['interest', 'egenkapital', 'mnd'], (data) => {
+    settings.interest = parseFloat(data.interest) || 0;
     settings.egenkapital = parseFloat(data.egenkapital) || 0;
     settings.mnd = parseInt(data.mnd) || 84;
     safeReinject();
