@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finn Billån Kalkulator</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        width: 280px;
+        padding: 16px;
+        background: #fff;
+        color: #1a1a1a;
+      }
+      h1 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: #06befb;
+        letter-spacing: 0.3px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #444;
+      }
+      .field {
+        margin-bottom: 12px;
+      }
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      input:focus {
+        border-color: #06befb;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 4px;
+        border-radius: 2px;
+        background: #ddd;
+        outline: none;
+        padding: 0;
+        border: none;
+        cursor: pointer;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #06befb;
+        cursor: pointer;
+      }
+      .slider-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .slider-row input[type='range'] {
+        flex: 1;
+      }
+      .slider-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a1a1a;
+        min-width: 40px;
+        text-align: right;
+      }
+      .hint {
+        font-size: 11px;
+        color: #888;
+        margin-top: 3px;
+      }
+      button {
+        width: 100%;
+        padding: 9px;
+        background: #06befb;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 4px;
+        transition: background 0.15s;
+      }
+      button:hover {
+        background: #05a8e0;
+      }
+      #status {
+        font-size: 12px;
+        text-align: center;
+        margin-top: 10px;
+        color: #28a745;
+        min-height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Finn Billån Kalkulator</h1>
+
+    <div class="field">
+      <label for="rente">Effektiv rente (%)</label>
+      <input type="number" id="rente" step="0.01" min="0" value="9.15" />
+      <div class="hint">Årlig effektiv rente</div>
+    </div>
+
+    <div class="field">
+      <label for="egenkapital">Egenkapital (kr)</label>
+      <input type="number" id="egenkapital" step="1000" min="0" value="0" />
+      <div class="hint">Kontantinnsats / egenkapital</div>
+    </div>
+
+    <div class="field">
+      <label for="ar">Nedbetalingstid (<span id="ar-label">7</span> år)</label>
+      <div class="slider-row">
+        <input type="range" id="ar" min="1" max="10" step="1" value="7" />
+        <span class="slider-value"><span id="ar-display">7</span> år</span>
+      </div>
+      <div class="hint">1–10 år (konverteres til måneder)</div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

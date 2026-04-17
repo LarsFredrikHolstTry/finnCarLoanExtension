@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Finn Billån Kalkulator",
+  "version": "1.0",
+  "description": "Vis månedlig lånekostnad ved siden av bilprisen på finn.no",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.finn.no/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Finn Billån Kalkulator"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.finn.no/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
